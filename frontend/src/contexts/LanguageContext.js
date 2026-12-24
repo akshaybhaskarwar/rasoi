@@ -280,7 +280,18 @@ export const UI_LABELS = {
     ingredientStatus: 'Ingredient Status:',
     dadisTips: "Dadi's Tips:",
     noFestivals: 'No festivals in the next 14 days',
-    uploadFestivalCalendar: 'Upload festival calendar from Admin panel'
+    uploadFestivalCalendar: 'Upload festival calendar from Admin panel',
+
+    // Recipe photos
+    adjustPhoto: 'Adjust photo',
+    wholePhoto: 'Whole photo',
+    cropSquare: 'Crop square',
+    wholePhotoHint: 'The full photo is saved, nothing is cut off.',
+    cropSquareHint: 'Drag and pinch to choose the square to keep.',
+    rotateLeft: 'Left',
+    rotateRight: 'Right',
+    apply: 'Apply',
+    viewFullPhoto: 'View full photo'
   },
   hi: {
     // App branding
@@ -551,7 +562,18 @@ export const UI_LABELS = {
     ingredientStatus: 'सामग्री की स्थिति:',
     dadisTips: 'दादी की सलाह:',
     noFestivals: 'अगले 14 दिनों में कोई त्योहार नहीं',
-    uploadFestivalCalendar: 'एडमिन पैनल से त्योहार कैलेंडर अपलोड करें'
+    uploadFestivalCalendar: 'एडमिन पैनल से त्योहार कैलेंडर अपलोड करें',
+
+    // Recipe photos
+    adjustPhoto: 'फोटो समायोजित करें',
+    wholePhoto: 'पूरी फोटो',
+    cropSquare: 'वर्ग में काटें',
+    wholePhotoHint: 'पूरी फोटो सहेजी जाएगी, कुछ भी नहीं कटेगा।',
+    cropSquareHint: 'रखने के लिए वर्ग चुनने हेतु खींचें और पिंच करें।',
+    rotateLeft: 'बाएं',
+    rotateRight: 'दाएं',
+    apply: 'लागू करें',
+    viewFullPhoto: 'पूरी फोटो देखें'
   },
   mr: {
     // App branding
@@ -822,7 +844,18 @@ export const UI_LABELS = {
     ingredientStatus: 'साहित्याची स्थिती:',
     dadisTips: 'आजीच्या टिप्स:',
     noFestivals: 'पुढील 14 दिवसांत कोणताही सण नाही',
-    uploadFestivalCalendar: 'ॲडमिन पॅनेलमधून सण दिनदर्शिका अपलोड करा'
+    uploadFestivalCalendar: 'ॲडमिन पॅनेलमधून सण दिनदर्शिका अपलोड करा',
+
+    // Recipe photos
+    adjustPhoto: 'फोटो जुळवा',
+    wholePhoto: 'संपूर्ण फोटो',
+    cropSquare: 'चौरसात कापा',
+    wholePhotoHint: 'संपूर्ण फोटो जतन होईल, काहीही कापले जाणार नाही.',
+    cropSquareHint: 'ठेवायचा चौरस निवडण्यासाठी ओढा आणि पिंच करा.',
+    rotateLeft: 'डावीकडे',
+    rotateRight: 'उजवीकडे',
+    apply: 'लागू करा',
+    viewFullPhoto: 'संपूर्ण फोटो पहा'
   }
 };
 

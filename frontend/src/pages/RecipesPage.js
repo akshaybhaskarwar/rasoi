@@ -2,9 +2,11 @@ import { useState, useEffect, useMemo } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { RecipePhoto } from '@/components/RecipePhoto';
+import PhotoLightbox from '@/components/PhotoLightbox';
 import {
   ChefHat, Plus, Search, Filter, Heart, ShoppingCart,
-  Clock, Users, BookOpen, Globe, Home, X, ArrowLeft, Edit, Youtube, Link2, Calendar, Play, Trash2, Instagram
+  Clock, Users, BookOpen, Globe, Home, X, ArrowLeft, Edit, Youtube, Link2, Calendar, Play, Trash2, Instagram,
+  Maximize2
 } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -54,17 +56,19 @@ const StockStatusBadge = ({ status }) => {
 
 // Recipe Detail View
 const RecipeDetailView = ({ recipe, onClose, onAddToShopping, onLike, onEdit, onAddToPlanner, onDelete, isOwnRecipe = false }) => {
-  const { language } = useLanguage();
+  const { language, getLabel } = useLanguage();
   // The photo endpoint now answers with image bytes rather than a base64
   // JSON field, so RecipePhoto owns the fetch. hasPhoto flips to false only
   // when it reports the recipe has none, which is what reveals the YouTube
   // thumbnail / gradient fallback below.
   const [photoMissing, setPhotoMissing] = useState(false);
+  const [showFullPhoto, setShowFullPhoto] = useState(false);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
 
   // A different recipe in the same sheet starts over.
   useEffect(() => {
     setPhotoMissing(false);
+    setShowFullPhoto(false);
   }, [recipe?.id]);
 
   if (!recipe) return null;
@@ -86,17 +90,33 @@ const RecipeDetailView = ({ recipe, onClose, onAddToShopping, onLike, onEdit, on
   
   return (
     <div>
-      {/* Header with Photo */}
-      <div className="relative h-48 bg-gradient-to-br from-orange-100 to-amber-50 -mx-6 -mt-6 mb-4">
+      {/* Header with Photo.
+          object-contain, not object-cover: this is the one place the recipe's
+          own photo is shown whole. Cropping it to fill the band was hiding
+          the edges of every photo that isn't the band's shape, and there was
+          no way to see the rest. The gradient behind it fills whatever the
+          photo's shape leaves over, and tapping opens it full-screen. */}
+      <div className="relative h-56 bg-gradient-to-br from-orange-100 to-amber-50 -mx-6 -mt-6 mb-4">
         {showPhoto ? (
-          <RecipePhoto
-            recipeId={recipe.id}
-            version={recipe.updated_at}
-            alt={recipe.title}
-            eager
-            className="w-full h-full object-cover"
-            onUnavailable={() => setPhotoMissing(true)}
-          />
+          <button
+            type="button"
+            onClick={() => setShowFullPhoto(true)}
+            className="group block w-full h-full cursor-zoom-in"
+            aria-label={getLabel('viewFullPhoto')}
+            data-testid="recipe-photo-expand"
+          >
+            <RecipePhoto
+              recipeId={recipe.id}
+              version={recipe.updated_at}
+              alt={recipe.title}
+              eager
+              className="w-full h-full object-contain"
+              onUnavailable={() => setPhotoMissing(true)}
+            />
+            <span className="absolute bottom-2 left-2 flex items-center gap-1 rounded-full bg-black/45 px-2 py-1 text-[10px] font-medium text-white opacity-80 group-hover:opacity-100 transition-opacity">
+              <Maximize2 className="w-3 h-3" /> {getLabel('viewFullPhoto')}
+            </span>
+          </button>
         ) : youtubeThumb && youtubeUrl ? (
           <a
             href={youtubeUrl}
@@ -148,6 +168,15 @@ const RecipeDetailView = ({ recipe, onClose, onAddToShopping, onLike, onEdit, on
             <X className="w-4 h-4" />
           </button>
         </div>
+
+        {/* Full-size photo */}
+        <PhotoLightbox
+          open={showFullPhoto}
+          onOpenChange={setShowFullPhoto}
+          recipeId={recipe.id}
+          version={recipe.updated_at}
+          alt={recipe.title}
+        />
 
         {/* Delete Confirmation Dialog */}
         {showDeleteConfirm && (

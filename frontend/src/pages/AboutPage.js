@@ -94,7 +94,8 @@ const AboutPage = () => {
             { title: 'Personalized Suggestions', description: 'App suggests recipes matching your inventory.', example: 'Example: Have Paneer, Tomatoes, Onions → Suggests "Paneer Butter Masala"' },
             { title: 'YouTube Integration', description: 'Video tutorials from popular cooking channels.', example: 'Example: Click recipe → Watch video from Ranveer Brar' },
             { title: 'Favorite Channels', description: 'Subscribe to favorite channels for priority recipes.', example: 'Example: Add "Your Food Lab" → Their recipes appear first' },
-            { title: 'Ingredient Matching', description: 'See match percentage for each recipe.', example: 'Example: "Dal Tadka" shows 90% match (missing only Ghee)' }
+            { title: 'Ingredient Matching', description: 'See match percentage for each recipe.', example: 'Example: "Dal Tadka" shows 90% match (missing only Ghee)' },
+            { title: 'Recipe Photos', description: 'Upload the whole photo, nothing cut off. Tap the photo in a recipe to see it full screen.', example: 'Example: Upload a tall thali photo → "Whole photo" keeps it complete → Tap to view full size' }
           ]
         },
         planner: {
@@ -205,7 +206,8 @@ const AboutPage = () => {
             { title: 'व्यक्तिगत सुझाव', description: 'सामान से मिलती रेसिपी सुझाव।', example: 'उदाहरण: पनीर, टमाटर है → "पनीर बटर मसाला" सुझाव' },
             { title: 'YouTube इंटीग्रेशन', description: 'लोकप्रिय चैनलों के वीडियो।', example: 'उदाहरण: रेसिपी क्लिक → रणवीर बराड़ का वीडियो' },
             { title: 'पसंदीदा चैनल', description: 'पसंदीदा चैनल प्राथमिकता पाएं।', example: 'उदाहरण: "Your Food Lab" जोड़ें → उनकी रेसिपी पहले' },
-            { title: 'सामग्री मिलान', description: 'मैच प्रतिशत देखें।', example: 'उदाहरण: "दाल तड़का" 90% मैच (घी गायब)' }
+            { title: 'सामग्री मिलान', description: 'मैच प्रतिशत देखें।', example: 'उदाहरण: "दाल तड़का" 90% मैच (घी गायब)' },
+            { title: 'रेसिपी फोटो', description: 'पूरी फोटो अपलोड करें, कुछ भी नहीं कटेगा। रेसिपी में फोटो पर टैप करके पूरी स्क्रीन पर देखें।', example: 'उदाहरण: लंबी थाली की फोटो अपलोड करें → "पूरी फोटो" से पूरी रहेगी → टैप करके बड़ी देखें' }
           ]
         },
         planner: {
@@ -315,7 +317,8 @@ const AboutPage = () => {
             { title: 'वैयक्तिक सूचना', description: 'साठ्याशी जुळणाऱ्या पाककृती सूचना.', example: 'उदाहरण: पनीर, टोमॅटो आहे → "पनीर बटर मसाला" सुचवते' },
             { title: 'YouTube इंटिग्रेशन', description: 'लोकप्रिय चॅनेलवरील व्हिडिओ.', example: 'उदाहरण: पाककृती क्लिक → रणवीर बराडचा व्हिडिओ' },
             { title: 'आवडीचे चॅनेल', description: 'आवडीचे चॅनेल प्राधान्य मिळवतात.', example: 'उदाहरण: "Your Food Lab" जोडा → त्यांच्या पाककृती प्रथम' },
-            { title: 'साहित्य जुळणी', description: 'जुळणी टक्केवारी पहा.', example: 'उदाहरण: "डाळ तडका" 90% जुळणी (तूप गहाळ)' }
+            { title: 'साहित्य जुळणी', description: 'जुळणी टक्केवारी पहा.', example: 'उदाहरण: "डाळ तडका" 90% जुळणी (तूप गहाळ)' },
+            { title: 'पाककृती फोटो', description: 'संपूर्ण फोटो अपलोड करा, काहीही कापले जाणार नाही. पाककृतीतील फोटोवर टॅप करून पूर्ण स्क्रीनवर पहा.', example: 'उदाहरण: उंच थाळीचा फोटो अपलोड करा → "संपूर्ण फोटो" ने तो पूर्ण राहतो → टॅप करून मोठा पहा' }
           ]
         },
         planner: {

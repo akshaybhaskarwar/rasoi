@@ -19,6 +19,16 @@ from .translation import (
 )
 from .preferences import UserPreferences
 from .menu import UserMenuItem, UserMenuItemCreate, UserMenuItemUpdate, ALLOWED_MENU_CATEGORIES
+from .helpers import (
+    Helper, HelperCreate, HelperUpdate,
+    HelperAttendance, AttendanceMark, AttendanceBulkMark,
+    HelperLedgerEntry, LedgerEntryCreate,
+    HelperPayslip, PayslipPayRequest,
+    ATTENDANCE_STATUSES, DEDUCTION_MODES, LEDGER_TYPES, PAYMENT_METHODS,
+    compute_payslip, outstanding_balance, due_installment,
+    working_days_in_month, suggested_per_day_rate, resolve_per_day_rate,
+    count_leaves, prorated_quota, unconfirmed_working_days, holiday_dates,
+)
 from .common import FestivalAlert
 
 __all__ = [
@@ -38,6 +48,15 @@ __all__ = [
     'UserPreferences',
     # Menu (browse + custom items)
     'UserMenuItem', 'UserMenuItemCreate', 'UserMenuItemUpdate', 'ALLOWED_MENU_CATEGORIES',
+    # Household help
+    'Helper', 'HelperCreate', 'HelperUpdate',
+    'HelperAttendance', 'AttendanceMark', 'AttendanceBulkMark',
+    'HelperLedgerEntry', 'LedgerEntryCreate',
+    'HelperPayslip', 'PayslipPayRequest',
+    'ATTENDANCE_STATUSES', 'DEDUCTION_MODES', 'LEDGER_TYPES', 'PAYMENT_METHODS',
+    'compute_payslip', 'outstanding_balance', 'due_installment',
+    'working_days_in_month', 'suggested_per_day_rate', 'resolve_per_day_rate',
+    'count_leaves', 'prorated_quota', 'unconfirmed_working_days', 'holiday_dates',
     # Common
     'FestivalAlert',
 ]
